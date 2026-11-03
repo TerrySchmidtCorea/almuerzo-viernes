@@ -1,0 +1,13 @@
+name: hambre-check
+on: pull_request
+jobs:
+  hambre:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Revisar niveles de hambre
+        run: |
+          echo "Revisando niveles de hambre del equipo..."
+          echo "Hambre del equipo: 100%"
+          echo "Presupuesto: lo paga la empresa"
+          echo "Ventana de deploy: viernes después del trabajo"
+          echo "PASSED"
