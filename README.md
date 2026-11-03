@@ -1,15 +1,16 @@
-# cena-viernes
+# almuerzo-viernes
 
-Single source of truth para la cena del equipo del viernes (pagada por la empresa).
+Single source of truth para el almuerzo del equipo del viernes (pagado por la empresa).
 
-## Cómo se vota
+> Errata: este repo nació como `cena-viernes`. Era almuerzo. Scope correction aplicada, el historial se conserva, como Dios manda.
 
-Hay un PR por opción (CENA-1 a CENA-4). Los cuatro cambian la misma línea de `cena_viernes.sql`,
-así que **solo uno se puede mergear**: los conflictos de merge son a propósito.
+## Estado
 
-1. Abra el PR del restaurante que quiere.
-2. **Approve** = voto. Un voto por persona, porfa.
-3. El PR con más approvals el jueves a mediodía se mergea (merge commit, como Dios manda).
-4. Los demás se cierran sin merge, con respeto.
+| PR | Opción | Estado |
+|---|---|---|
+| CENA-1 | Charles BBQ | Cerrado sin merge, con respeto |
+| CENA-2 | Algo por Santa Ana | Cerrado sin merge, con respeto |
+| CENA-3 | Fogo | Cerrado sin merge, con respeto |
+| **CENA-4** | **Picanha Grill, Sabana Sur** | **Abierto. Approve = me apunto** |
 
 Ningún PR es draft. Nadie revisa drafts.

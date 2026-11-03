@@ -1,4 +1,4 @@
-USE cena;
+USE almuerzo;
 GO
 
 /* ============================================================
@@ -10,7 +10,7 @@ GO
 DECLARE @restaurante varchar(100) = NULL;  -- TODO: alguien decida porfa
 
 IF @restaurante IS NULL
-    THROW 50000, 'Cena del viernes sin decidir. Hambre en aumento.', 1;
+    THROW 50000, 'Almuerzo del viernes sin decidir. Hambre en aumento.', 1;
 
 SELECT 'Nos vemos el viernes en ' + @restaurante AS decision_final;
 GO
