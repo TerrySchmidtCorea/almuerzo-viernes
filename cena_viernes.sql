@@ -2,12 +2,13 @@ USE cena;
 GO
 
 /* ============================================================
-   FIX -- NOT LIVE (nadie se decide desde el lunes)
-   Ticket:   CENA-0
+   DRAFT FIX -- DO NOT DEPLOY WITHOUT REVIEW (ni sin hambre)
+   Ticket:   CENA-2
+   Rollback: pedir pizza
    Owner:    el equipo de datos
    Budget:   la empresa
    ============================================================ */
-DECLARE @restaurante varchar(100) = NULL;  -- TODO: alguien decida porfa
+DECLARE @restaurante varchar(100) = 'Algo por Santa Ana';  -- [CENA-2 FIX]
 
 IF @restaurante IS NULL
     THROW 50000, 'Cena del viernes sin decidir. Hambre en aumento.', 1;
