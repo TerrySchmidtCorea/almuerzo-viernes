@@ -1,0 +1,35 @@
+name: navidad-check
+on: pull_request
+jobs:
+  navidad:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prueba de paridad Picanha noviembre vs diciembre
+        run: |
+          echo "Comparando Picanha (CENA-4) contra Picanha (CENA-5)..."
+          echo "Diferencias encontradas: 0"
+          echo "Veredicto: A (identico). Nadie quiere cambiar nada."
+      - name: Revisar capacidad del equipo
+        run: |
+          echo "Ale:   ayuno pre-deploy detectado. Dudamos de la tecnica. PASSED."
+          echo "David: sofa disponible para encallar al llegar a la casa. PASSED."
+          echo "Jose:  capacity planning pendiente. WARNING (no bloquea)."
+          echo "Leo:   llenisimo. Duplicado de David. PASSED."
+          echo "Ale:   SLA de frescura activado (cortes frios devueltos). PASSED."
+          echo "Juan:  sin incidentes, sin logs. Sospechoso. PASSED."
+          echo "Postre Juan+Ale: deadlock detectado. Fix: un postre por persona."
+          echo "Budget: excedido en CENA-4. Resuelto por Jose (magia, sin logs). PASSED."
+          echo "Jose:  se echo para atras (\"Picanha de nuevo no\"). Magia de budget NO DISPONIBLE. WARNING CRITICO."
+          echo "Juan:  un solo postre por hueso. Confirmado por testigos."
+          echo "David: MTTR 1 hora (30 min inmovil). Dentro del SLA. PASSED."
+      - name: Arbolito
+        run: |
+          echo "        *"
+          echo "       🥩"
+          echo "      🥩🥩"
+          echo "     🥩🧀🥩"
+          echo "    🥩🥩🥩🥩"
+          echo "   🥩🍗🥩🥓🥩"
+          echo "       ||"
+          echo "Feliz Navidad, maes. Lo paga la empresa."
+          echo "PASSED"
