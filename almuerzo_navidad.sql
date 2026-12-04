@@ -57,6 +57,10 @@ BEGIN
     SELECT nombre, 'uno propio, sin compartir'
     FROM dbo.equipo;   -- incluye a Juan y a Ale, cada uno con el suyo
 
+    -- GUARD: budget (INC-007). Si nos pasamos, no se hace rollback: se llama a José.
+    IF (SELECT SUM(monto) FROM dbo.cuenta) > (SELECT budget FROM dbo.presupuesto WHERE pagador = 'la empresa')
+        EXEC dbo.magia_de_jose;   -- definición no disponible. Nadie la ha visto. Funciona.
+
     -- POST-CHECK: estado del equipo al llegar a la casa (ver INC-001)
     SELECT nombre,
            CASE WHEN nombre = 'David' THEN 'encallado como ballena (esperado)'

@@ -18,6 +18,7 @@ jobs:
           echo "Ale:   SLA de frescura activado (cortes frios devueltos). PASSED."
           echo "Juan:  sin incidentes, sin logs. Sospechoso. PASSED."
           echo "Postre Juan+Ale: deadlock detectado. Fix: un postre por persona."
+          echo "Budget: excedido en CENA-4. Resuelto por Jose (magia, sin logs). PASSED."
       - name: Arbolito
         run: |
           echo "        *"

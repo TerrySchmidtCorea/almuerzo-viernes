@@ -26,6 +26,7 @@ Como todo buen deploy de este equipo: lo que está en el repo y lo que está en 
 | T+60 min | **Leo** reporta capacidad al 100%. Llenísimo. Ver INC-005. |
 | T+?? | Alguien pide "solo un pedacito más de picanha". Nadie le cree. |
 | Postre | **Juan**, que mantuvo perfil bajo todo el almuerzo, pide un solo postre a compartir con **Ale**. Casi no se comparte. Ver INC-006. |
+| La cuenta | Nos pasamos del budget. **José** lo soluciona ahí mismo, mágicamente. Ver INC-007. |
 | Llegada a casa | **David** reporta que llegó a la casa y se encalló como una ballena. Ver INC-001. |
 
 ## Incidentes
@@ -69,6 +70,15 @@ Como todo buen deploy de este equipo: lo que está en el repo y lo que está en 
 - **Root cause:** concurrencia sobre un único postre sin estrategia de locking.
 - **Action item:** un postre por persona. No es un lujo, es arquitectura.
 
+### INC-007: budget overrun (resuelto por José)
+- **Severidad:** crítica, por unos minutos.
+- **Síntoma:** a la hora de la cuenta, nos pasamos del budget.
+- **Resolución:** José lo solucionó ahí mismo. Mágicamente. Nadie sabe cómo. No hay logs, no hay change request, no hay explicación. Funcionó.
+- **Root cause:** fan-out de carne (otra vez) + postres + bebidas, que van aparte.
+- **Observación:** el nodo que menos comió (INC-002) fue el que salvó el presupuesto. No pudo con la carne, pero pudo con la cuenta.
+- **Postura oficial del equipo:** no se hacen preguntas. Se documenta como "magia de José", known workaround, no reproducible por nadie más.
+- **Action item:** José en la mesa en diciembre. Es dependencia crítica.
+
 ### Mención especial: Juan
 Única ejecución del día sin ningún incidente hasta el postre. Se le reconoce como el recurso más estable del equipo. También el más sospechoso: nadie sabe cuánto comió.
 
@@ -93,6 +103,8 @@ Como todo buen deploy de este equipo: lo que está en el repo y lo que está en 
 | 5 | Procesar los cortes en orden (FIFO) antes de que se enfríen | Ale | Media | CENA-5 |
 | 6 | Un postre por persona, para evitar deadlocks | Juan y Ale | Alta | CENA-5 |
 | 7 | Averiguar cuánto comió Juan en realidad | El equipo | Baja (nunca lo vamos a saber) | N/A |
+| 8 | José en la mesa a la hora de la cuenta (dependencia crítica) | José | Highest | CENA-5 |
+| 9 | Documentar cómo hizo José la magia del budget | José | Won't do (la magia no se documenta) | N/A |
 
 ## Lecciones aprendidas
 1. Si algo funciona en producción, no se toca. Se repite.
