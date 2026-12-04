@@ -1,0 +1,27 @@
+name: navidad-check
+on: pull_request
+jobs:
+  navidad:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prueba de paridad Picanha noviembre vs diciembre
+        run: |
+          echo "Comparando Picanha (CENA-4) contra Picanha (CENA-5)..."
+          echo "Diferencias encontradas: 0"
+          echo "Veredicto: A (identico). Nadie quiere cambiar nada."
+      - name: Revisar capacidad del equipo
+        run: |
+          echo "Ale:   ayuno pre-deploy detectado. Dudamos de la tecnica. PASSED."
+          echo "David: sofa disponible para encallar al llegar a la casa. PASSED."
+          echo "Jose:  capacity planning pendiente. WARNING (no bloquea)."
+      - name: Arbolito
+        run: |
+          echo "        *"
+          echo "       🥩"
+          echo "      🥩🥩"
+          echo "     🥩🧀🥩"
+          echo "    🥩🥩🥩🥩"
+          echo "   🥩🍗🥩🥓🥩"
+          echo "       ||"
+          echo "Feliz Navidad, maes. Lo paga la empresa."
+          echo "PASSED"
