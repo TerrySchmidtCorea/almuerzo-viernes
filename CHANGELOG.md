@@ -16,6 +16,11 @@ Formato: [Keep a Changelog](https://keepachangelog.com), versionado semántico, 
 ### Breaking changes
 - Ninguno. Excepto el botón del pantalón, otra vez.
 
+### Known issues
+- José se echó para atrás: "Picanha de nuevo no" (review enviada manejando). Sin José no hay magia de budget. Severidad: crítica.
+- Juan pidió un solo postre por hueso (root cause real de INC-006, confirmado por testigos).
+- David: 30 min de inmovilidad total, movilidad completa a la hora (métrica confirmada por el propio afectado). MTTR: 1 hora.
+
 ### Deprecated
 - Desayunar antes del deploy (ver INC-003). No es oficial. Pero funciona.
 

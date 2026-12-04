@@ -19,6 +19,9 @@ jobs:
           echo "Juan:  sin incidentes, sin logs. Sospechoso. PASSED."
           echo "Postre Juan+Ale: deadlock detectado. Fix: un postre por persona."
           echo "Budget: excedido en CENA-4. Resuelto por Jose (magia, sin logs). PASSED."
+          echo "Jose:  se echo para atras (\"Picanha de nuevo no\"). Magia de budget NO DISPONIBLE. WARNING CRITICO."
+          echo "Juan:  un solo postre por hueso. Confirmado por testigos."
+          echo "David: MTTR 1 hora (30 min inmovil). Dentro del SLA. PASSED."
       - name: Arbolito
         run: |
           echo "        *"
