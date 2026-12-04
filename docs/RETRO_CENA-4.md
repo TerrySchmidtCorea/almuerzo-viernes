@@ -21,8 +21,11 @@ Como todo buen deploy de este equipo: lo que está en el repo y lo que está en 
 | T-5h + 1 min | Code review informal del equipo: "dudo de la técnica". |
 | T-0 | Llega la primera espada. Se cancelan todas las reuniones mentales del resto del día. |
 | T+15 min | **José** alcanza el límite de memoria del nodo. Throttling activado. Sigue en la mesa por solidaridad. |
+| T+30 min | **Ale** empieza a devolver cortes que no se comió porque se le enfriaron. Control de calidad estricto en producción. Ver INC-004. |
 | T+45 min | **Ale** sigue en producción. La técnica cuestionada en code review pasó todos los tests. |
+| T+60 min | **Leo** reporta capacidad al 100%. Llenísimo. Ver INC-005. |
 | T+?? | Alguien pide "solo un pedacito más de picanha". Nadie le cree. |
+| Postre | **Juan**, que mantuvo perfil bajo todo el almuerzo, pide un solo postre a compartir con **Ale**. Casi no se comparte. Ver INC-006. |
 | Llegada a casa | **David** reporta que llegó a la casa y se encalló como una ballena. Ver INC-001. |
 
 ## Incidentes
@@ -46,6 +49,29 @@ Como todo buen deploy de este equipo: lo que está en el repo y lo que está en 
 - **Descripción:** se deployó un cambio no aprobado (no desayunar) directamente en producción. Normalmente esto sería grave. Funcionó.
 - **Postura oficial del equipo:** dudamos de la técnica. Pero le funcionó. Se documenta como known workaround, no como best practice.
 
+### INC-004: rechazo de registros por freshness (Ale)
+- **Severidad:** baja.
+- **Síntoma:** cortes devueltos sin consumir porque se le enfriaron.
+- **Root cause:** el SLA de frescura de Ale es más estricto que el del rodizio. Llegaban cortes nuevos más rápido de lo que Ale procesaba los anteriores, y los viejos caducaban en el plato.
+- **Observación:** es el mismo recurso que no desayunó para tener más capacidad. Llegó con hambre y con estándares. Las dos cosas a la vez.
+- **Action item:** decir "no gracias" a la espada mientras haya backlog en el plato. Procesar en orden (FIFO).
+
+### INC-005: capacidad al 100% (Leo)
+- **Severidad:** alta.
+- **Síntoma:** Leo quedó llenísimo.
+- **Root cause:** mismo de INC-001 (fan-out de carne).
+- **Estado:** cerrado como duplicado de INC-001. Se linkean. El equipo tiene un patrón.
+
+### INC-006: deadlock en el postre (Juan y Ale)
+- **Severidad:** media (para la amistad).
+- **Contexto:** Juan fue el único recurso que corrió todo el almuerzo sin incidentes. Perfil bajo, sin alertas, sin logs. El nodo más estable del cluster.
+- **Síntoma:** al final pidió un solo postre a compartir con Ale. Dos procesos, un recurso, un lock. Casi no se comparte.
+- **Root cause:** concurrencia sobre un único postre sin estrategia de locking.
+- **Action item:** un postre por persona. No es un lujo, es arquitectura.
+
+### Mención especial: Juan
+Única ejecución del día sin ningún incidente hasta el postre. Se le reconoce como el recurso más estable del equipo. También el más sospechoso: nadie sabe cuánto comió.
+
 ## Qué salió bien
 - 5 de 5 approvals, cero drafts.
 - Cero rollbacks a pizza.
@@ -64,6 +90,9 @@ Como todo buen deploy de este equipo: lo que está en el repo y lo que está en 
 | 2 | Capacity planning para José | José | Alta | CENA-5 |
 | 3 | Evaluar si la técnica de Ale escala al equipo | Ale | Media (bajo observación) | CENA-5 |
 | 4 | Tener sofá disponible para David al llegar | David | Baja (ya lo tiene) | N/A |
+| 5 | Procesar los cortes en orden (FIFO) antes de que se enfríen | Ale | Media | CENA-5 |
+| 6 | Un postre por persona, para evitar deadlocks | Juan y Ale | Alta | CENA-5 |
+| 7 | Averiguar cuánto comió Juan en realidad | El equipo | Baja (nunca lo vamos a saber) | N/A |
 
 ## Lecciones aprendidas
 1. Si algo funciona en producción, no se toca. Se repite.

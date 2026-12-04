@@ -14,6 +14,10 @@ jobs:
           echo "Ale:   ayuno pre-deploy detectado. Dudamos de la tecnica. PASSED."
           echo "David: sofa disponible para encallar al llegar a la casa. PASSED."
           echo "Jose:  capacity planning pendiente. WARNING (no bloquea)."
+          echo "Leo:   llenisimo. Duplicado de David. PASSED."
+          echo "Ale:   SLA de frescura activado (cortes frios devueltos). PASSED."
+          echo "Juan:  sin incidentes, sin logs. Sospechoso. PASSED."
+          echo "Postre Juan+Ale: deadlock detectado. Fix: un postre por persona."
       - name: Arbolito
         run: |
           echo "        *"

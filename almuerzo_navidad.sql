@@ -48,9 +48,20 @@ BEGIN
     WHEN MATCHED THEN
         UPDATE SET destino.cantidad = destino.cantidad + 1;  -- WHEN MATCHED AND lleno = 1: no implementado. A propósito.
 
+    -- GUARD: freshness (INC-004). Procesar en orden, no aceptar espada con backlog en el plato.
+    IF EXISTS (SELECT 1 FROM dbo.plato WHERE persona = 'Ale' AND temperatura = 'fria')
+        PRINT 'WARNING: backlog en el plato de Ale. Diga "no gracias" a la espada.';
+
+    -- POSTRES: un postre por persona (INC-006). Prohibido compartir: dos procesos + un postre = deadlock.
+    INSERT INTO dbo.postres (persona, postre)
+    SELECT nombre, 'uno propio, sin compartir'
+    FROM dbo.equipo;   -- incluye a Juan y a Ale, cada uno con el suyo
+
     -- POST-CHECK: estado del equipo al llegar a la casa (ver INC-001)
     SELECT nombre,
            CASE WHEN nombre = 'David' THEN 'encallado como ballena (esperado)'
+                WHEN nombre = 'Leo'   THEN 'llenísimo (duplicado de David)'
+                WHEN nombre = 'Juan'  THEN 'perfil bajo, sin logs (sospechoso)'
                 ELSE 'feliz' END AS estado_post_deploy
     FROM dbo.equipo;
 
