@@ -43,8 +43,7 @@ Leo respondió en su momento "yo no juego". Queda inscrito igual. Así funcionan
 
 ## Comida (a la carta, sin rodizio)
 
-Según una guía de viaje: tacos, nachos, alitas, ensaladas, hamburguesas, pizzas tipo flatbread y cortes.
-Menú exacto, precios y horario: **por confirmar** antes del deploy.
+Menú oficial completo, con precios: ver `docs/MENU_LA_PLANTA.md`.
 
 Beneficios vs CENA-4:
 - Sin espadas: cero fan-out de carne, cero ballenas (INC-001).
@@ -53,7 +52,8 @@ Beneficios vs CENA-4:
 
 ## Pendiente antes del deploy
 
-- [ ] Confirmar dirección (una nota de 2016 la ubica en Brasil de Mora; la más reciente dice que el primer local fue en Ciudad Colón)
-- [ ] Confirmar horario (una nota de prensa dice almuerzo desde las 12 m.d.; puede estar desactualizado)
+- [x] Dirección: Brasil de Mora, Ciudad Colón (confirmado por el menú)
+- [ ] Horario de cena (una nota de prensa dice jueves a sábado hasta las 9 p.m.; confirmar al 6159-5851)
+- [ ] Pet friendly (para Shyvana)
 - [ ] Designated driver o Uber (no negociable)
 - [ ] Fecha

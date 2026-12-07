@@ -3,8 +3,9 @@ GO
 
 /* ============================================================
    DRAFT FIX -- DO NOT DEPLOY WITHOUT REVIEW (ni sin hambre, ni sin designated driver)
-   Ticket:   CENA-6 (sigue diciendo CENA. Sigue siendo almuerzo. Ya ni preguntamos.)
+   Ticket:   CENA-6 (¡ES CENA! Seis PRs después, la key por fin es correcta.)
    Tipo:     hotfix por veto de stakeholder (José, vía Signal, manejando)
+   Scope:    con pareja opcional (+1). Pescados y mariscos garantizados (ver docs/MENU_LA_PLANTA.md)
    Owner:    el equipo de datos
    Budget:   la empresa (el aguinaldo queda intacto, gracias)
    Rollback: Picanha (José dice que no)
@@ -50,6 +51,14 @@ BEGIN
     SELECT nombre, plato_elegido
     FROM dbo.equipo;   -- tacos, nachos, alitas, hamburguesa, flatbread, corte. Cada uno escoge el suyo.
 
+    -- GUARD: La Planta tiene "Picanha al grill" (₡20,500, 300 g). Nadie le diga a José.
+    IF EXISTS (SELECT 1 FROM dbo.plato WHERE persona = 'José' AND plato = 'Picanha al grill')
+        THROW 50004, 'José, ¿en serio? Usted vetó Picanha. Se acepta, pero queda en el log.', 1;
+
+    -- GUARD: requisito de stakeholder, pescados y mariscos (10 opciones en el menú, check PASSED)
+    IF (SELECT COUNT(*) FROM dbo.menu WHERE proteina IN ('pescado', 'mariscos')) < 1
+        THROW 50005, 'Sin opciones de mar. No aplica: hay 10.', 1;
+
     -- POSTRES: un postre por persona (INC-006). Sigue vigente. Juan, va por usted.
     INSERT INTO dbo.postres (persona, postre)
     SELECT nombre, 'uno propio, sin compartir'
@@ -78,5 +87,6 @@ BEGIN
 END
 GO
 
--- Ejecutar en diciembre, en horario de la planta (por confirmar). No es un Friday deploy, es un Friday almuerzo.
+-- Ejecutar la semana próxima, jueves o viernes (para cena abren hasta las 9 p.m. según prensa; confirmar al 6159-5851).
+-- No es un Friday deploy, es una Friday cena.
 -- EXEC dbo.pop_almuerzo_navidad @designated_driver = '<voluntario>';
