@@ -2,76 +2,81 @@ USE almuerzo;
 GO
 
 /* ============================================================
-   DRAFT FIX -- DO NOT DEPLOY WITHOUT REVIEW (ni sin hambre, ni sin espíritu navideño)
-   Ticket:   CENA-5 (sigue diciendo CENA. Sigue siendo almuerzo. Ya es tradición.)
-   Tipo:     re-run de un job exitoso (CENA-4, ver docs/RETRO_CENA-4.md)
+   DRAFT FIX -- DO NOT DEPLOY WITHOUT REVIEW (ni sin hambre, ni sin designated driver)
+   Ticket:   CENA-6 (sigue diciendo CENA. Sigue siendo almuerzo. Ya ni preguntamos.)
+   Tipo:     hotfix por veto de stakeholder (José, vía Signal, manejando)
    Owner:    el equipo de datos
    Budget:   la empresa (el aguinaldo queda intacto, gracias)
-   Rollback: tamales
+   Rollback: Picanha (José dice que no)
    Fecha:    TBD, on hold pending confirmación del equipo
-   Sede:     TBD (Sabana Sur o Plaza Heredia, ver drift en la retro)
+   Sede:     La Planta, Ciudad Colón (dirección y horario por confirmar antes del deploy)
 
    WHY THIS CHANGE -- JUSTIFICATION
-   - CENA-4 corrió en producción con 0 rollbacks y 3 incidentes, todos de capacidad,
-     ninguno del restaurante.
-   - Regla del equipo: si funciona en producción, no se toca. Se repite.
-   - Alternativas evaluadas: ver PR. Todas perdieron contra la picanha.
+   - CENA-5 proponía repetir Picanha. Un stakeholder clave (el mismo de la magia
+     del budget, INC-007) respondió: "Picanha de nuevo no".
+   - Sin José no hay EXEC dbo.magia_de_jose. No se puede perder ese nodo.
+   - La Planta es una cervecería: la arquitectura medallion, pero en vaso.
+     Ver docs/PIPELINE_CERVEZA.md.
+   - A la carta, sin rodizio: cero ballenas encalladas (INC-001), cero cortes
+     fríos devueltos (INC-004).
    ============================================================ */
 
 CREATE OR ALTER PROCEDURE dbo.pop_almuerzo_navidad
-    @restaurante   varchar(100) = 'Picanha Grill',   -- [CENA-5] mismo de CENA-4, no es copy-paste, es consistencia
-    @sede          varchar(50)  = NULL,              -- on hold pending votación
-    @force_rerun   bit          = 1,                 -- siempre 1. Nadie va a pasar 0.
-    @desayuno_ale  bit          = 0                  -- known workaround de CENA-4 (INC-003). No se recomienda. Funciona.
+    @restaurante        varchar(100) = 'La Planta, Ciudad Colón',  -- [CENA-6 FIX] antes 'Picanha Grill'. Veto de José atendido.
+    @sede               varchar(50)  = 'Ciudad Colón',             -- [CENA-6 FIX] ya no es NULL. Progreso.
+    @force_rerun        bit          = 0,                          -- [CENA-6 FIX] primera vez que alguien pasa 0. Histórico.
+    @desayuno_ale       bit          = 1,                          -- [CENA-6 FIX] sin rodizio no hace falta ayunar. Desayune, Ale.
+    @designated_driver  varchar(50)  = NULL                        -- [CENA-6] nadie se ha ofrecido. Ver GUARD abajo.
 AS
 BEGIN
     SET NOCOUNT ON;
 
-    -- PRE-CHECK: el job anterior fue exitoso
-    IF NOT EXISTS (SELECT 1 FROM dbo.almuerzos WHERE ticket = 'CENA-4' AND resultado = 'exito rotundo')
-        THROW 50001, 'Imposible. CENA-4 fue un éxito. Revise la conexión.', 1;
+    -- PRE-CHECK: el veto de José fue recibido
+    IF NOT EXISTS (SELECT 1 FROM dbo.reviews WHERE reviewer = 'José' AND voto = 'Picanha de nuevo no')
+        THROW 50002, 'No se encontró el veto de José. Revise Signal, lo mandó manejando.', 1;
 
-    -- GUARD: capacity planning (action item #2 de la retro)
-    IF EXISTS (SELECT 1 FROM dbo.equipo WHERE nombre = 'José' AND capacity_planning_completado = 0)
-        PRINT 'WARNING: nodo José sin escalar verticalmente. Se recomienda ir directo a la picanha y saltarse las ensaladas.';
+    -- GUARD: designated driver (nuevo en CENA-6, porque ahora hay birra)
+    IF @designated_driver IS NULL
+        THROW 50003, 'Designated driver NULL. Sin driver no hay deploy. Uber también cuenta.', 1;
 
-    -- GUARD: no deploys a ciegas
-    IF @sede IS NULL
-        PRINT 'Sede on hold pending votación. El hambre no espera, pero el equipo sí.';
+    -- El pipeline: bronze -> silver -> gold. Ver docs/PIPELINE_CERVEZA.md
+    INSERT INTO dbo.vaso (persona, capa, temperatura)
+    SELECT nombre, 'gold', 'fría'   -- SLA de frescura de Ale (INC-004): aplica también a la birra
+    FROM dbo.equipo
+    WHERE nombre <> @designated_driver;   -- el driver recibe agua con hielo (la invitación sigue en pie desde octubre)
 
-    -- El rodizio: MERGE sin DELETE. Nadie le quita la carne a nadie.
-    MERGE dbo.plato AS destino
-    USING dbo.espadas_del_rodizio AS origen
-        ON destino.persona = origen.persona_mas_cercana
-    WHEN NOT MATCHED THEN
-        INSERT (persona, corte) VALUES (origen.persona_mas_cercana, origen.corte)
-    WHEN MATCHED THEN
-        UPDATE SET destino.cantidad = destino.cantidad + 1;  -- WHEN MATCHED AND lleno = 1: no implementado. A propósito.
+    -- La comida: a la carta. Un plato por persona. Sin espadas, sin fan-out, sin MERGE.
+    INSERT INTO dbo.plato (persona, plato)
+    SELECT nombre, plato_elegido
+    FROM dbo.equipo;   -- tacos, nachos, alitas, hamburguesa, flatbread, corte. Cada uno escoge el suyo.
 
-    -- GUARD: freshness (INC-004). Procesar en orden, no aceptar espada con backlog en el plato.
-    IF EXISTS (SELECT 1 FROM dbo.plato WHERE persona = 'Ale' AND temperatura = 'fria')
-        PRINT 'WARNING: backlog en el plato de Ale. Diga "no gracias" a la espada.';
-
-    -- POSTRES: un postre por persona (INC-006). Prohibido compartir: dos procesos + un postre = deadlock.
+    -- POSTRES: un postre por persona (INC-006). Sigue vigente. Juan, va por usted.
     INSERT INTO dbo.postres (persona, postre)
     SELECT nombre, 'uno propio, sin compartir'
-    FROM dbo.equipo;   -- incluye a Juan y a Ale, cada uno con el suyo
+    FROM dbo.equipo;
 
-    -- GUARD: budget (INC-007). Si nos pasamos, no se hace rollback: se llama a José.
+    -- REGLA DE LA PRIMERA RONDA (José, agosto 2026): "El último que las pase invita a una birra"
+    -- Aplica al último en aprobar este PR. Leo queda inscrito aunque "no juega".
+    SELECT TOP 1 reviewer AS invita_la_primera_ronda
+    FROM dbo.approvals
+    WHERE pr = 'CENA-6'
+    ORDER BY approved_at DESC;
+
+    -- GUARD: budget (INC-007). Sigue aplicando. Ahora José sí viene.
     IF (SELECT SUM(monto) FROM dbo.cuenta) > (SELECT budget FROM dbo.presupuesto WHERE pagador = 'la empresa')
         EXEC dbo.magia_de_jose;   -- definición no disponible. Nadie la ha visto. Funciona.
 
-    -- POST-CHECK: estado del equipo al llegar a la casa (ver INC-001)
+    -- POST-CHECK: estado del equipo al llegar a la casa
     SELECT nombre,
-           CASE WHEN nombre = 'David' THEN 'encallado como ballena (esperado)'
-                WHEN nombre = 'Leo'   THEN 'llenísimo (duplicado de David)'
-                WHEN nombre = 'Juan'  THEN 'perfil bajo, sin logs (sospechoso)'
+           CASE WHEN nombre = @designated_driver THEN 'héroe del día'
+                WHEN nombre = 'José'  THEN 'feliz (no era Picanha)'
+                WHEN nombre = 'David' THEN 'movilidad completa (primer almuerzo sin INC-001)'
                 ELSE 'feliz' END AS estado_post_deploy
     FROM dbo.equipo;
 
-    SELECT 'Repetimos ' + @restaurante + '. Feliz Navidad, maes.' AS decision_final;
+    SELECT 'Nos vemos en ' + @restaurante + '. Feliz Navidad, maes.' AS decision_final;
 END
 GO
 
--- Ejecutar en diciembre. Viernes a las 11:30 (abren 11:30). No es un Friday deploy, es un Friday almuerzo.
--- EXEC dbo.pop_almuerzo_navidad @force_rerun = 1;
+-- Ejecutar en diciembre, en horario de la planta (por confirmar). No es un Friday deploy, es un Friday almuerzo.
+-- EXEC dbo.pop_almuerzo_navidad @designated_driver = '<voluntario>';

@@ -1,0 +1,25 @@
+name: la-planta-check
+on: pull_request
+jobs:
+  pipeline-cerveza:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bronze (malta cruda)
+        run: echo "Ingestando malta, lupulo y agua... OK"
+      - name: Silver (fermentacion)
+        run: echo "Refinando... OK"
+      - name: Gold (en el vaso)
+        run: |
+          echo "Sirviendo... OK"
+          echo "Temperatura: fria. SLA de Ale cumplido."
+      - name: Veto de Jose
+        run: echo "Picanha de nuevo no -> atendido. PASSED."
+      - name: Designated driver
+        run: |
+          echo "designated_driver = NULL"
+          echo "WARNING: nadie se ha ofrecido. Uber tambien cuenta."
+      - name: Regla de la primera ronda
+        run: |
+          echo "El ultimo que apruebe invita la primera ronda."
+          echo "Leo: 'yo no juego'. Inscrito de todas formas."
+          echo "PASSED"
